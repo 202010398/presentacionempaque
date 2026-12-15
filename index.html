@@ -323,7 +323,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce)gsap.globalTimeline.timeScale(100);
 let cur=-1,busy=false,tl=null;
 
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){
+  const mobile = window.matchMedia('(max-width: 800px)').matches;
+  const scale = mobile
+    ? innerWidth / 1920
+    : Math.min(innerWidth / 1920, innerHeight / 1080);
+
+  stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
+}
 addEventListener('resize',fit);fit();
 
 /* SplitText: letras de los titulares gigantes */
