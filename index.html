@@ -434,14 +434,36 @@ if(reduce)gsap.globalTimeline.timeScale(100);
 let cur=-1,busy=false,tl=null;
 
 function fit(){
-  const mobile = window.matchMedia('(max-width: 800px)').matches;
-  const scale = mobile
-    ? innerWidth / 1920
-    : Math.min(innerWidth / 1920, innerHeight / 1080);
+  // Debe coincidir exactamente con el breakpoint del CSS responsive.
+  const mobile = window.matchMedia(
+    '(max-width:900px),(max-height:560px),(orientation:portrait) and (max-width:1100px)'
+  ).matches;
 
-  stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  if (mobile) {
+    // En móvil, el CSS reorganiza las diapositivas en una columna adaptable.
+    stage.style.left = '0';
+    stage.style.top = '0';
+    stage.style.width = '100%';
+    stage.style.height = '100%';
+    stage.style.transform = 'none';
+  } else {
+    // En escritorio se conserva el escenario original de 1920 × 1080.
+    const scale = Math.min(
+      window.innerWidth / 1920,
+      window.innerHeight / 1080
+    );
+
+    stage.style.left = '50%';
+    stage.style.top = '50%';
+    stage.style.width = '1920px';
+    stage.style.height = '1080px';
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
 }
-addEventListener('resize',fit);fit();
+
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', fit);
+fit();
 
 /* SplitText: letras de los titulares gigantes */
 const splits=new Map();
