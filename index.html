@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DYLAN BLUE · Edición Grecia</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DYLAN BLUE · Edición Grecia</title>
 <meta name="description" content="Presentación web interactiva (proyecto conceptual) de la edición Grecia de Dylan Blue. HTML, CSS y GSAP.">
 <style>
 @font-face{font-family:Bodoni;src:url(assets/display.ttf);font-weight:400 900;font-display:block}
@@ -172,6 +172,115 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #notes.show{display:block}
 #notes h5{font:600 12px Geo;letter-spacing:.3em;color:var(--rosa);margin-bottom:10px;display:flex;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ========== RESPONSIVE: teléfonos y tablets (el escritorio no cambia) ========== */
+#zoom{display:none}
+@media (max-width:900px),(max-height:560px),(orientation:portrait) and (max-width:1100px){
+  #stage{left:0;top:0;width:100%;height:100%;transform:none!important}
+  .slide.on{display:flex;flex-direction:column;gap:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:calc(28px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+  .slide>*{flex:none}
+  #stage .abs,#stage .co,#s3 .card h3,#s3 .card p{position:relative;left:auto!important;right:auto;top:auto!important;bottom:auto;width:auto;margin:0}
+  #stage h2.abs{font-size:clamp(34px,9vw,60px);line-height:1.05;width:auto}
+  .lbl{font-size:12px;letter-spacing:.22em}
+
+  /* 01 portada */
+  #s1.on{gap:10px}
+  #s1 .glowwrap,#s1 .flash{position:absolute;inset:0!important;pointer-events:none}
+  #s1 .glow{position:absolute;left:50%!important;top:42%!important;width:140vmax;height:140vmax}
+  #s1 .top{order:1;display:flex;gap:12px;padding-right:96px;line-height:1.6}#s1 .top img{width:44px}
+  #s1 .big{order:2;font-size:clamp(52px,17vw,110px);line-height:.95}#s1 .b2{margin-top:-10px}
+  #s1 [data-a=fade]:has(.sil){order:3}
+  #s1 .sil{position:relative;left:auto;top:auto;width:100%;height:44vh;height:44svh;min-height:220px}#s1 .sil img{object-fit:cover}
+  #s1 .foot{order:4;font-size:clamp(30px,8vw,48px)}
+  #s1 .side{order:5}#s1 .side h3{font-size:22px}#s1 .side .tag{font-size:19px}
+  #s1 .year{order:6;font-size:16px}
+  #s1 .hint{order:7;cursor:pointer;padding:12px}
+  #s1 .badge{position:absolute;top:calc(20px + env(safe-area-inset-top,0px))!important;right:16px;width:88px;height:88px}
+
+  /* 02 manifiesto */
+  #s2 .arcline,#s2 .ring{display:none}
+  #s2 .k{order:1}#s2 h2{order:2}#s2 .uline{order:3;width:120px}
+  #s2 .arch{order:4;width:100%;max-width:420px;height:auto;aspect-ratio:4/5;align-self:center;border-radius:999px 999px 8px 8px}
+  #s2 .copy{order:5;font-size:18px}
+  #s2 .sign{order:6;gap:16px;padding-top:18px}#s2 .sign span{font-size:26px}#s2 .sign img{width:60px}
+
+  /* 03 símbolos */
+  #s3 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  #s3 .card{height:420px;border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+  #s3 .card img,#s3 .card .ov{position:absolute;inset:0}
+  #s3 .card .no{left:18px;top:18px;position:absolute}
+  #s3 .card h3{font-size:36px}#s3 .card p{font-size:16px;margin-top:8px}
+
+  /* 04 anatomía */
+  #s4 .ghost,#s4>svg{display:none}
+  #s4 .sub{font-size:16px}
+  #s4 .fr{width:min(62%,260px);align-self:center}
+  #s4 .co{border-top:1px solid rgba(27,60,148,.3);padding-top:14px}#s4 .co h4{font-size:30px}#s4 .co p{font-size:16px}
+
+  /* 05 estuche */
+  #s5 .k{order:1}#s5 h2{order:2}
+  #s5 .pn{order:3;height:min(120vw,460px);border-radius:20px}
+  #s5 .bx{order:3;width:auto;height:calc(min(120vw,460px) - 50px);margin:calc(-1 * min(120vw,460px) + 7px) auto 25px}
+  #s5 .bx img{height:100%;width:auto;max-width:100%;object-fit:contain}
+  #s5 .list{order:4;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+
+  /* 06-09 planos */
+  .plan-glow,.slide .plan-rule{display:none}
+  #stage h2.plan-title{font-size:clamp(30px,8vw,52px)}
+  .plan-sub,.plan-foot{font-size:13px;letter-spacing:.1em;line-height:1.6}
+  .plan-frame{height:auto;padding:6px;border-radius:12px;cursor:zoom-in}
+  .plan-frame img{width:100%;max-height:none}
+  .plan-frame::after{content:"Toca para ampliar";position:absolute;right:10px;bottom:10px;background:rgba(7,15,38,.85);color:#fff;font-size:12px;padding:6px 10px;border-radius:20px}
+
+  /* 10 comparación visual */
+  #s10 .pa,#s10 .pb{height:auto;aspect-ratio:88/70}
+  #s10 .pa{order:2}#s10 .c1{order:3}#s10 .vs{order:4;align-self:center;width:64px;height:64px;font-size:28px}
+  #s10 .pb{order:5}#s10 .c2{order:6}#s10 h2{order:1}#s10 .cp span{font-size:22px}
+
+  /* 11 tabla */
+  #s11 .r{display:block;font-size:16px;min-height:0;padding:14px 0}
+  #s11 .r.h{display:none}#s11 .r>*{display:block;padding:0}#s11 .r b{font-size:28px}
+  #s11 .r:not(.h)>span{display:block;padding:8px 12px;background:none}
+  #s11 .r:not(.h)>span:last-child{display:block;background:rgba(27,60,148,.08)}
+  #s11 .r>span::before{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:#4b5877}
+  #s11 .r>span:nth-of-type(1)::before{content:"A · ORIGINAL"}#s11 .r>span:nth-of-type(2)::before{content:"B · EDICIÓN GRECIA"}
+  #s11 .st{display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.8}
+
+  /* 12 color y tipografía */
+  #s12 .intro{font-size:17px}#s12 .ty .s{font-size:clamp(46px,13vw,72px)}
+  #s12 .bd,#s12 .bd:hover{height:84px;padding:0 18px;gap:12px;font-size:14px}#s12 .bd b{font-size:26px}
+
+  /* 13 anuncio */
+  #s13 .vid{transform:none;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px}
+
+  /* 14 cierre */
+  #s14.on{text-align:center}
+  #s14 .iso{width:150px;align-self:center}
+  #s14 .p3{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:17px}#s14 .p3 div{width:min(100%,320px)}
+  #s14 .bye{font-size:13px;letter-spacing:.3em}
+
+  #wipe{position:fixed}
+  #ui{left:0;right:0;bottom:0;justify-content:center;gap:8px;padding:10px 8px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(5,10,26,.9);letter-spacing:.08em}
+  #ui.hide{opacity:1}
+  #ui button{width:40px;height:40px;flex:none}
+  #ui .ct{padding:11px 4px;background:none;white-space:nowrap}
+  #nt{display:none!important}
+  #zoom.open{display:block;position:fixed;inset:0;z-index:100;background:#050a1a;overflow:auto;-webkit-overflow-scrolling:touch}
+  #zoom img{width:max(250vw,1100px);max-width:none;margin:70px 0 20px}
+  #zoom button{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));font:600 16px Geo,sans-serif;padding:10px 18px;border-radius:30px;border:0;background:var(--rosa);color:var(--negro)}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .slide.on{gap:12px;padding-top:14px;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  #stage h2.abs,#stage h2.plan-title{font-size:30px}
+  #s1 .big{font-size:56px}#s1 .b2{margin-top:-8px}#s1 .sil{height:72vh;height:72svh}#s1 .badge{width:72px;height:72px}
+  #s2 .arch{max-width:260px}#s3 .card{height:320px}
+  #s10 .pa,#s10 .pb{width:min(100%,360px);align-self:center}
+  #s13 .vid{width:auto;height:calc(100vh - 150px);height:calc(100svh - 150px);max-width:100%;align-self:center}
+  #s14 .iso{width:80px}
+  #ui{padding-top:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#ui button{width:36px;height:36px}
+}
+@media (max-width:360px){#ui{gap:5px}#ui button{width:36px;height:36px}#ui .ct{font-size:11px}}
 </style></head>
 <body>
 <div id="stage">
@@ -309,6 +418,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 <div id="hud"><div id="bar"></div></div>
 </div>
 <div id="ui"><button id="prev" aria-label="Anterior">←</button><span class="ct" id="ct">01 / 14</span><button id="next" aria-label="Siguiente">→</button><button id="nt" aria-label="Notas (N)">N</button><button id="mub" aria-label="Música (M)">♪</button><button id="fxb" aria-label="Efectos (S)">✦</button><button id="fs" aria-label="Pantalla completa (F)">⤢</button></div>
+<div id="zoom" role="dialog" aria-label="Plano ampliado"><button type="button">Cerrar ✕</button><img alt="Plano ampliado"></div>
 <div id="notes" aria-live="polite"><h5><span id="ntt"></span><span id="tm">00:00</span></h5><div id="ntx"></div></div>
 <script src="assets/js/gsap.min.js"></script><script src="assets/js/SplitText.min.js"></script><script src="assets/js/DrawSVGPlugin.min.js"></script><script src="assets/js/CustomEase.min.js"></script>
 <script>
@@ -469,7 +579,7 @@ function go(n,dir){
   }
   T.add(()=>{
     if(prev){prev.classList.remove('on');gsap.set(prev,{clearProps:'transform,filter'});leave(prev)}
-    next.classList.add('on');cur=n;ui();
+    next.classList.add('on');next.scrollTop=0;cur=n;ui();
     gsap.fromTo(next,{scale:prev?1.06:1},{scale:1,duration:1.4,ease:'lux',clearProps:'transform'});
     prepReveal(next);
     enter(next);
@@ -516,8 +626,15 @@ document.getElementById('fs').onclick=fs;document.getElementById('mub').onclick=
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 let t0=null,ti=null;
 function notes(){const n=document.getElementById('notes');n.classList.toggle('show');if(!t0){t0=Date.now();ti=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}}
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?nx:pv)();tx=null});
+let tx=null,ty=0;
+addEventListener('touchstart',e=>{const skip=e.touches.length>1||e.target.closest('video,#ui,#zoom,#notes');tx=skip?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?nx:pv)();tx=null});
+/* ampliar planos en pantallas pequeñas */
+const compact=matchMedia("(max-width:900px),(max-height:560px),(orientation:portrait) and (max-width:1100px)"),zoom=document.getElementById('zoom');
+document.querySelectorAll('.plan-frame img').forEach(i=>i.parentElement.addEventListener('click',()=>{if(!compact.matches)return;zoom.querySelector('img').src=i.src;zoom.classList.add('open');zoom.scrollTo(0,0)}));
+zoom.querySelector('button').onclick=()=>zoom.classList.remove('open');
+document.querySelector('#s1 .hint').addEventListener('click',()=>nx());
+if(!document.documentElement.requestFullscreen)document.getElementById('fs').style.display='none';
 /* parallax y ocultar UI */
 let hideT;const uiEl=document.getElementById('ui');
 addEventListener('mousemove',e=>{
